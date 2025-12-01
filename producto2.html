@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Othan Store</title>
+
+  <link rel="stylesheet" href="public/css/inicio.css" />
+  <link rel="stylesheet" href="catSB.css" />
+</head>
+<body>
+  <!-- HEADER (se carga por JS) -->
+  <div id="header"></div>
+
+  <!-- NAV FILTROS (si quieres lo de poleras, buzos, etc) -->
+  <nav class="filtros">
+    <a href="#sec-poleras"><button>Poleras</button></a>
+    <a href="#sec-chaquetas"><button>Chaquetas</button></a>
+    <a href="#sec-buzos"><button>Buzos</button></a>
+    <a href="#sec-conjuntos"><button>Conjuntos</button></a>
+    <a href="#sec-zapatillas"><button>Zapatillas</button></a>
+  </nav>
+
+  <!-- ⭐ AQUÍ VA EL NUEVO CARRUSEL ⭐ -->
+  <section class="hero-carrusel">
+  <div class="carrusel-container">
+    <button class="carrusel-btn carrusel-prev">&#10094;</button>
+
+    <div class="carrusel-track" id="carrusel-track">
+      <!-- Slides se llenan desde JS -->
+    </div>
+
+    <button class="carrusel-btn carrusel-next">&#10095;</button>
+  </div>
+</section>
+
+
+
+    <!-- Botones -->
+    <button class="hero-btn hero-prev" id="hero-prev">‹</button>
+    <button class="hero-btn hero-next" id="hero-next">›</button>
+
+    <!-- Puntos -->
+    <div class="hero-dots" id="hero-dots"></div>
+  </section>
+
+
+  <!-- FILTROS  -->
+
+  <section class="filtros-avanzados">
+  <form id="filtro-form" class="filtro-form">
+    <div class="filtro-group">
+      <label for="filtro-categoria">Categoría</label>
+      <select id="filtro-categoria">
+        <option value="todas">Todas</option>
+        <option value="polera">Poleras</option>
+        <option value="chaqueta">Chaquetas</option>
+        <option value="buzo">Buzos</option>
+        <option value="zapatilla">Zapatillas</option>
+      </select>
+    </div>
+
+    <div class="filtro-group">
+      <label for="precio-min">Precio mín.</label>
+      <input id="precio-min" type="number" min="0" placeholder="0" />
+    </div>
+
+    <div class="filtro-group">
+      <label for="precio-max">Precio máx.</label>
+      <input id="precio-max" type="number" min="0" placeholder="50000" />
+    </div>
+
+    <button type="submit" class="btn-filtrar">Aplicar filtros</button>
+    <button type="button" id="btn-limpiar" class="btn-limpiar">Limpiar</button>
+  </form>
+</section>
+
+
+
+  <!-- 🔽 AQUI ABAJO LUEGO PONES LAS SECCIONES CON SUPABASE 🔽 -->
+  <main>
+    <section id="sec-poleras" class="categoria-section">
+      <h2 class="categoria-titulo">Poleras</h2>
+      <div id="grid-poleras" class="product-grid"></div>
+    </section>
+
+    <section id="sec-chaquetas" class="categoria-section">
+      <h2 class="categoria-titulo">Chaquetas</h2>
+      <div id="grid-chaquetas" class="product-grid"></div>
+    </section>
+
+    <section id="sec-buzos" class="categoria-section">
+      <h2 class="categoria-titulo">Buzos</h2>
+      <div id="grid-buzos" class="product-grid"></div>
+    </section>
+
+    <section id="sec-conjuntos" class="categoria-section">
+      <h2 class="categoria-titulo">Conjuntos</h2>
+      <div id="grid-conjuntos" class="product-grid"></div>
+    </section>
+
+    <section id="sec-zapatillas" class="categoria-section">
+      <h2 class="categoria-titulo">Zapatillas</h2>
+      <div id="grid-zapatillas" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- SCRIPTS -->
+  <script type="module">
+    import { updateCartCountUI } from "./public/js/cart.js";
+
+    // Header
+    fetch("public/html/header.html")
+      .then((r) => r.text())
+      .then((html) => {
+        document.getElementById("header").innerHTML = html;
+        updateCartCountUI();
+      });
+
+    // Footer
+    fetch("public/html/footer.html")
+      .then((r) => r.text())
+      .then((html) => {
+        document.getElementById("footer").innerHTML = html;
+      });
+  </script>
+
+  <!-- Carrusel -->
+  <script type="module" src="public/js/carruselSupa.js"></script>
+
+
+  <!-- Productos Supabase -->
+  <script type="module" src="productosSupa.js"></script>
+</body>
+</html>
+
+
+

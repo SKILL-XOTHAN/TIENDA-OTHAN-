@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito de compras | Othan Store</title>
+
+  <link rel="stylesheet" href="public/css/inicio.css" />
+  <link rel="stylesheet" href="catSB.css" />
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="carrito-wrapper">
+    <h1 class="carrito-titulo">Carrito de compras</h1>
+
+    <section id="carrito-contenido" class="carrito-contenido">
+      <p>Cargando carrito...</p>
+    </section>
+
+    <section id="carrito-resumen" class="carrito-resumen">
+      <div class="resumen-linea">
+        <span>Total:</span>
+        <span id="carrito-total">$0</span>
+      </div>
+      <div class="resumen-botones">
+        <button id="btn-vaciar" class="btn-vaciar">Vaciar carrito</button>
+        <!-- Botón de “Pagar” ficticio por ahora -->
+        <button class="btn-pagar" disabled>Continuar con el pago</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="public/js/carritoPage.js"></script>
+</body>
+</html>
